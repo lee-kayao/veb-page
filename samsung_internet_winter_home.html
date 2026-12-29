@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#dce8f2">
+<title>Моя главная</title>
+<style>
+:root{--glass:rgba(255,255,255,.68);--line:rgba(255,255,255,.8);--ink:#24313c;--muted:#63717d}
+*{box-sizing:border-box} html,body{margin:0;width:100%;height:100%;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+body{min-height:100svh;background:#dce8f2 center/cover fixed no-repeat;overflow:hidden}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(135deg,rgba(238,246,252,.2),rgba(22,39,55,.12));pointer-events:none}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.page{position:relative;z-index:2;min-height:100svh;padding:clamp(18px,4vw,48px);display:flex;flex-direction:column;align-items:center}
+.header{width:min(100%,1050px);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-size:clamp(18px,2.4vw,27px);font-weight:650;letter-spacing:.02em;text-shadow:0 1px 12px #fff8}
+.actions{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.glass{background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 8px 30px rgba(32,50,68,.10)}
+button,.filelabel{font:inherit;color:var(--ink);border:1px solid rgba(255,255,255,.85);background:rgba(255,255,255,.68);backdrop-filter:blur(16px);border-radius:15px;padding:10px 15px;cursor:pointer;box-shadow:0 4px 16px #24313c12}
+button:active{transform:scale(.97)} .iconbtn{font-size:18px;padding:9px 13px}
+main{width:min(100%,1050px);display:flex;flex-direction:column;align-items:center;flex:1}
+.search-wrap{width:min(100%,760px);margin-top:clamp(50px,13vh,150px);transition:all .25s}
+.search-wrap.center{margin-top:auto;margin-bottom:auto}
+.search-wrap.bottom{margin-top:auto;margin-bottom:clamp(35px,8vh,90px)}
+.search{display:flex;align-items:center;gap:12px;border-radius:22px;padding:9px 12px 9px 20px}
+.search input{min-width:0;flex:1;border:0;outline:0;background:transparent;color:var(--ink);font-size:clamp(17px,2vw,22px);padding:10px 0}
+.search input::placeholder{color:#667783}
+.search button{border:0;background:rgba(255,255,255,.72);font-size:20px;padding:10px 15px}
+.shortcuts{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(115px,1fr));gap:16px;margin-top:clamp(35px,7vh,75px);padding-bottom:30px}
+.tile{position:relative;min-height:112px;border-radius:20px;padding:16px 10px 12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;text-align:center;text-decoration:none;color:var(--ink);overflow:hidden}
+.tile .symbol{width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.78);display:grid;place-items:center;font-size:21px;font-weight:650}
+.tile .name{font-size:14px;max-width:100%;overflow-wrap:anywhere}
+.remove{position:absolute;right:5px;top:5px;padding:2px 7px;border-radius:9px;font-size:13px;opacity:.65}
+.empty{grid-column:1/-1;text-align:center;color:#fff;text-shadow:0 1px 7px #263746;padding:20px}
+.footer{width:min(100%,1050px);display:flex;justify-content:center;color:#fff;text-shadow:0 1px 8px #1d2b37;font-size:12px;padding:10px}
+dialog{border:1px solid white;border-radius:24px;padding:24px;width:min(92vw,440px);background:rgba(255,255,255,.88);backdrop-filter:blur(22px);color:var(--ink);box-shadow:0 20px 70px #15253540}
+dialog::backdrop{background:#15253555;backdrop-filter:blur(4px)}
+dialog h2{margin:0 0 16px;font-size:21px}label.field{display:block;margin:13px 0;font-size:14px;color:var(--muted)}
+.field input,.field select{display:block;width:100%;margin-top:6px;border:1px solid #cbd6de;border-radius:12px;padding:12px;background:#ffffffc9;font:inherit;color:var(--ink)}
+.dialog-actions{display:flex;justify-content:flex-end;gap:9px;margin-top:20px}.hint{font-size:12px;color:var(--muted);line-height:1.45;margin-top:12px}
+@media(max-width:600px){.header{align-items:flex-start}.brand{font-size:17px}.actions{max-width:65%}.actions button{padding:8px 10px;font-size:13px}.shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tile{min-height:98px}}
+</style>
+</head>
+<body>
+<canvas id="snow"></canvas>
+<div class="page">
+  <header class="header">
+    <div class="brand">❄ Моя главная</div>
+    <div class="actions">
+      <button id="addBtn">＋ Ярлык</button>
+      <button id="wallBtn">Обои</button>
+      <button id="settingsBtn" class="iconbtn" aria-label="Настройки">⚙</button>
+    </div>
+  </header>
+  <main>
+    <form class="search-wrap" id="searchWrap" action="https://www.google.com/search" method="GET">
+      <div class="search glass">
+        <span aria-hidden="true">⌕</span>
+        <input name="q" id="query" placeholder="Поиск в интернете…" autocomplete="off">
+        <button type="submit" aria-label="Искать">➜</button>
+      </div>
+    </form>
+    <section class="shortcuts" id="shortcuts"></section>
+  </main>
+  <div class="footer">Тихий зимний уголок · настрой под себя</div>
+</div>
+<input type="file" id="wallFile" accept="image/*" hidden>
+<dialog id="addDialog">
+  <h2>Добавить сайт</h2>
+  <label class="field">Название<input id="siteName" placeholder="Например, YouTube"></label>
+  <label class="field">Адрес сайта<input id="siteUrl" placeholder="https://example.com" inputmode="url"></label>
+  <div class="dialog-actions"><button data-close="addDialog">Отмена</button><button id="saveSite">Добавить</button></div>
+</dialog>
+<dialog id="settingsDialog">
+  <h2>Настройки главной</h2>
+  <label class="field">Положение поисковой строки
+    <select id="searchPosition"><option value="top">Сверху</option><option value="center">По центру</option><option value="bottom">Снизу</option></select>
+  </label>
+  <label class="field">Снегопад
+    <select id="snowSetting"><option value="on">Включён</option><option value="off">Выключен</option></select>
+  </label>
+  <p class="hint">Обои и ярлыки сохраняются в памяти этого браузера на устройстве. Для обоев выбери изображение из галереи.</p>
+  <div class="dialog-actions"><button data-close="settingsDialog">Закрыть</button></div>
+</dialog>
+<script>
+const $=id=>document.getElementById(id);
+const defaults=[
+ {name:"YouTube",url:"https://www.youtube.com",icon:"▶"},
+ {name:"Google",url:"https://www.google.com",icon:"G"},
+ {name:"Pinterest",url:"https://www.pinterest.com",icon:"P"},
+ {name:"Telegram",url:"https://web.telegram.org",icon:"✈"}
+];
+let sites=[];try{sites=JSON.parse(localStorage.getItem("winterSites"))||defaults}catch{sites=defaults}
+function persist(){localStorage.setItem("winterSites",JSON.stringify(sites))}
+function render(){
+ const root=$("shortcuts");root.innerHTML="";
+ if(!sites.length){root.innerHTML='<div class="empty">Нажми «＋ Ярлык», чтобы закрепить любимые сайты</div>';return}
+ sites.forEach((s,i)=>{
+  const a=document.createElement("a");a.className="tile glass";a.href=s.url;a.title=s.url;
+  const symbol=document.createElement("span");symbol.className="symbol";symbol.textContent=s.icon||"✦";
+  const name=document.createElement("span");name.className="name";name.textContent=s.name;
+  const del=document.createElement("button");del.className="remove";del.type="button";del.textContent="×";del.title="Удалить ярлык";
+  del.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();sites.splice(i,1);persist();render()});
+  a.append(symbol,name,del);root.append(a);
+ });
+}
+render();
+function openDialog(id){$(id).showModal()}
+$("addBtn").onclick=()=>openDialog("addDialog");
+$("settingsBtn").onclick=()=>openDialog("settingsDialog");
+document.querySelectorAll("[data-close]").forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+$("saveSite").onclick=()=>{
+ let name=$("siteName").value.trim(),url=$("siteUrl").value.trim();
+ if(!name||!url){alert("Заполни название и адрес сайта.");return}
+ if(!/^https?:\/\//i.test(url))url="https://"+url;
+ try{new URL(url)}catch{alert("Проверь адрес сайта.");return}
+ sites.push({name,url,icon:name.slice(0,1).toUpperCase()});persist();render();
+ $("siteName").value="";$("siteUrl").value="";$("addDialog").close();
+};
+$("wallBtn").onclick=()=>$("wallFile").click();
+$("wallFile").onchange=e=>{
+ const file=e.target.files[0];if(!file)return;
+ const reader=new FileReader();reader.onload=()=>{document.body.style.backgroundImage=`url("${reader.result}")`;try{localStorage.setItem("winterWallpaper",reader.result)}catch{alert("Изображение слишком большое для сохранения. Попробуй файл поменьше.")}};reader.readAsDataURL(file);
+};
+try{const saved=localStorage.getItem("winterWallpaper");if(saved)document.body.style.backgroundImage=`url("${saved}")`}catch{}
+function setPosition(v){$("searchWrap").classList.remove("center","bottom");if(v!=="top")$("searchWrap").classList.add(v)}
+$("searchPosition").onchange=e=>{setPosition(e.target.value);localStorage.setItem("winterPosition",e.target.value)};
+try{const p=localStorage.getItem("winterPosition")||"top";$("searchPosition").value=p;setPosition(p)}catch{}
+let snowOn=true,flakes=[],ctx,canvas=$("snow");
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx=canvas.getContext("2d");ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);flakes=Array.from({length:Math.min(110,Math.floor(innerWidth/9))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.2+.7,s:Math.random()*1.1+.45,w:Math.random()*1.1-.55,a:Math.random()*.55+.25}))}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);if(snowOn){for(const f of flakes){ctx.beginPath();ctx.fillStyle=`rgba(255,255,255,${f.a})`;ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.w;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth}if(f.x>innerWidth+5)f.x=-5;if(f.x< -5)f.x=innerWidth+5}}requestAnimationFrame(draw)}
+resize();addEventListener("resize",resize);draw();
+$("snowSetting").onchange=e=>{snowOn=e.target.value==="on";localStorage.setItem("winterSnow",e.target.value)};
+try{snowOn=localStorage.getItem("winterSnow")!=="off";$("snowSetting").value=snowOn?"on":"off"}catch{}
+</script>
+</body></html>
