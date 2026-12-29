@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#dce8f2"><title>Зимняя главная</title>
+<style>
+:root{--glass:.68;--ink:#24313c;--muted:#60717d;--blur:20px}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--ink)}
+body{min-height:100svh;background:#dce8f2 center/cover fixed no-repeat;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;background:linear-gradient(135deg,#edf5fa22,#10283a22);pointer-events:none}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.page{position:relative;z-index:2;min-height:100svh;padding:clamp(16px,3vw,42px);display:flex;flex-direction:column;align-items:center}
+header{width:min(1120px,100%);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{font-size:clamp(18px,2.4vw,27px);font-weight:700;text-shadow:0 1px 12px #fff9}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button,.filebtn{font:inherit;color:var(--ink);border:1px solid #ffffffd9;background:#ffffffb0;backdrop-filter:blur(16px);border-radius:14px;padding:9px 13px;cursor:pointer;box-shadow:0 4px 16px #24313c12}
+button:active{transform:scale(.97)}
+.glass{background:rgba(255,255,255,var(--glass));border:1px solid #ffffffd9;backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));box-shadow:0 8px 30px #20324419}
+main{width:min(1120px,100%);display:flex;flex-direction:column;align-items:center;flex:1}
+.info{display:flex;align-items:center;justify-content:center;gap:clamp(14px,4vw,42px);flex-wrap:wrap;margin-top:clamp(35px,8vh,90px);text-align:center;text-shadow:0 1px 12px #fff9}
+.info{--clock-color:#24313c;--clock-size:72px;color:var(--clock-color)}
+.clock{font-size:clamp(38px, var(--clock-size), 104px);font-weight:300;letter-spacing:-.05em;line-height:1.05;font-variant-numeric:tabular-nums;color:var(--clock-color)}
+.date{font-size:clamp(14px,2vw,19px);color:var(--clock-color)}
+.info.clock-elegant .clock,.info.clock-elegant .date{font-family:Georgia,'Times New Roman',serif;letter-spacing:.02em}
+.info.clock-flip .clock{display:inline-block;padding:10px 18px;border-radius:14px;background:#172b3bd9;color:#fff;text-shadow:none;box-shadow:0 7px 22px #172b3b35;font-weight:650;letter-spacing:.03em}
+.info.clock-analog .clock{width:128px;height:128px;margin:auto;border:4px solid currentColor;border-radius:50%;display:grid;place-items:center;font-size:26px;letter-spacing:0;font-weight:500;position:relative;background:#ffffff42;box-shadow:inset 0 0 0 5px #ffffff42}
+.info.clock-analog .clock:before{content:'12  ·  3  ·  6  ·  9';position:absolute;inset:0;display:grid;place-items:center;font-size:10px;letter-spacing:10px;opacity:.5;pointer-events:none}
+.info.clock-analog .clock{z-index:0}.info.clock-analog .clock span{position:relative;z-index:1;background:#ffffffb8;border-radius:8px;padding:3px 6px}
+.info.clock-hidden #clock,.info.date-hidden #date{display:none}
+.info.position-top{align-self:flex-start;margin-top:12px}.info.position-center{margin-top:auto;margin-bottom:auto}.info.position-bottom{margin-top:auto;margin-bottom:clamp(20px,4vh,42px)}
+.info.theme-ice{--clock-color:#eaf8ff;text-shadow:0 2px 18px #173a55}.info.theme-night{--clock-color:#f1eaff;text-shadow:0 2px 18px #17112d}.info.theme-rose{--clock-color:#fff0f5;text-shadow:0 2px 18px #63394c}.info.theme-dark{--clock-color:#1d2933;text-shadow:0 1px 12px #fff9}
+.weather{font-size:15px;line-height:1.5;padding:12px 18px;border-radius:18px;min-width:145px}
+.search-wrap{width:min(760px,100%);margin-top:clamp(28px,6vh,70px);transition:.25s}
+.search-wrap.center{margin-top:auto;margin-bottom:auto}.search-wrap.bottom{margin-top:auto;margin-bottom:clamp(20px,4vh,42px)}.search-wrap.verybottom{margin-top:auto;margin-bottom:0}
+.search{display:flex;align-items:center;gap:12px;padding:9px 12px 9px 20px;border-radius:22px}
+.search input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--ink);font-size:clamp(17px,2vw,22px);padding:10px 0}
+.search input::placeholder{color:#667783}.search button{font-size:20px;border:0;background:#ffffffb8}
+.shortcuts{width:100%;display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:14px;margin-top:clamp(28px,6vh,65px);padding-bottom:28px}
+.shortcuts.pos-top{order:-1;margin-top:28px}.shortcuts.pos-center{margin-top:auto;margin-bottom:auto}.shortcuts.pos-bottom{margin-top:auto;margin-bottom:0}
+.tile{position:relative;min-height:106px;border-radius:19px;padding:14px 9px 10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;text-decoration:none;color:var(--ink);overflow:hidden;cursor:grab;user-select:none}
+.tile.dragging{opacity:.45}.tile .symbol{width:42px;height:42px;border-radius:14px;background:#ffffffc9;display:grid;place-items:center;font-size:21px;font-weight:650;overflow:hidden}.symbol img{width:100%;height:100%;object-fit:cover}.tile .name{font-size:13px;overflow-wrap:anywhere}.tile .mini{position:absolute;right:4px;top:3px;padding:1px 7px;font-size:12px;box-shadow:none}
+.folder{grid-column:1/-1;border-radius:18px;padding:12px}.folder-head{display:flex;align-items:center;gap:10px}.folder-title{font-weight:650;flex:1}.folder-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px;margin-top:12px}
+.folder-items:empty{display:none}.folder .tile{min-height:88px}
+.footer{color:#fff;text-shadow:0 1px 8px #1d2b37;font-size:12px;padding:12px;text-align:center}
+dialog{border:1px solid white;border-radius:23px;padding:22px;width:min(94vw,480px);max-height:88svh;overflow:auto;background:#fffffff0;backdrop-filter:blur(22px);color:var(--ink);box-shadow:0 20px 70px #15253540}
+dialog::backdrop{background:#15253566;backdrop-filter:blur(4px)}dialog h2{margin:0 0 15px;font-size:21px}
+.field{display:block;margin:12px 0;font-size:14px;color:var(--muted)}.field input,.field select{display:block;width:100%;margin-top:6px;border:1px solid #cbd6de;border-radius:11px;padding:11px;background:#ffffffd9;font:inherit;color:var(--ink)}
+.field input[type=range]{padding:0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.dialog-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:18px}.hint{font-size:12px;color:var(--muted);line-height:1.5}
+.wallpapers{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.wall{height:92px;border-radius:14px;border:2px solid #fff;cursor:pointer}.wall span{display:inline-block;background:#ffffffb9;padding:5px 9px;border-radius:9px;margin:8px;font-size:12px}
+@media(max-width:600px){header{align-items:flex-start}.actions button{font-size:12px;padding:8px}.shortcuts{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.tile{min-height:92px}}
+</style></head>
+<body><canvas id="snow"></canvas><div class="page">
+<header><div class="brand">❄ Моя главная</div><div class="actions"><button id="addBtn">＋ Ярлык</button><button id="folderBtn">▣ Папка</button><button id="wallBtn">Обои</button><button id="settingsBtn">⚙ Настройки</button></div></header>
+<main><section class="info"><div><div class="clock" id="clock">00:00</div><div class="date" id="date"></div></div><div class="weather glass" id="weather">Погода не загружена<br><button id="weatherBtn">Определить погоду</button></div></section>
+<form class="search-wrap" id="searchWrap" action="https://www.google.com/search" method="GET"><div class="search glass"><span>⌕</span><input name="q" id="query" placeholder="Поиск в интернете…" autocomplete="off"><button type="submit">➜</button></div></form>
+<section class="shortcuts" id="shortcuts"></section></main><div class="footer">Тихий зимний уголок · настрой под себя</div></div>
+<input type="file" id="wallFile" accept="image/*" hidden><input type="file" id="iconFile" accept="image/*" hidden>
+<dialog id="siteDialog"><h2 id="siteHeading">Добавить сайт</h2><label class="field">Название<input id="siteName" placeholder="Например, YouTube"></label><label class="field">Адрес сайта<input id="siteUrl" placeholder="https://example.com"></label><label class="field">Папка<select id="siteFolder"><option value="">Без папки</option></select></label><div class="row"><button id="iconChoose">Выбрать свою иконку</button><span class="hint" id="iconHint">Можно оставить стандартную букву</span></div><div class="dialog-actions"><button data-close="siteDialog">Отмена</button><button id="saveSite">Сохранить</button></div></dialog>
+<dialog id="folderDialog"><h2>Создать папку</h2><label class="field">Название<input id="folderName" placeholder="Например, Соцсети"></label><div class="dialog-actions"><button data-close="folderDialog">Отмена</button><button id="saveFolder">Создать</button></div></dialog>
+<dialog id="settingsDialog"><h2>Настройки главной</h2>
+<label class="field">Положение поисковой строки<select id="searchPosition"><option value="top">Сверху</option><option value="center">По центру</option><option value="bottom">Снизу</option><option value="verybottom">У самого нижнего края</option></select></label>
+<label class="field">Положение ярлыков<select id="shortcutPosition"><option value="top">Сверху</option><option value="center">По центру</option><option value="bottom">Снизу</option></select></label>
+<label class="field">Стиль часов<select id="clockStyle"><option value="digital">Цифровые</option><option value="analog">Аналоговые</option><option value="flip">Перекидные</option><option value="elegant">Элегантные</option></select></label>
+<label class="field">Формат даты<select id="dateStyle"><option value="full">Полная дата</option><option value="short">Короткая (29.12.2026)</option><option value="english">English date</option><option value="calendar">Календарный вид</option></select></label>
+<label class="field">Формат времени<select id="timeFormat"><option value="24">24 часа</option><option value="12">12 часов</option></select></label>
+<label class="field">Цвет часов и даты<input id="clockColor" type="color" value="#24313c"></label>
+<label class="field">Размер часов <span id="clockSizeVal">72</span><input id="clockSize" type="range" min="38" max="104" value="72"></label>
+<label class="field">Положение часов<select id="clockPosition"><option value="top">Сверху</option><option value="center">По центру</option><option value="bottom">Снизу</option></select></label>
+<label class="field">Оформление часов<select id="clockTheme"><option value="default">Стандартное</option><option value="ice">Ледяное</option><option value="night">Ночная сирень</option><option value="rose">Розовый иней</option><option value="dark">Тёмный текст</option></select></label>
+<label class="field"><input id="showClock" type="checkbox" checked style="display:inline;width:auto;margin-right:8px">Показывать часы</label>
+<label class="field"><input id="showDate" type="checkbox" checked style="display:inline;width:auto;margin-right:8px">Показывать дату</label>
+<label class="field">Поисковая система<select id="engine"><option value="google">Google</option><option value="yandex">Яндекс</option><option value="bing">Bing</option><option value="duck">DuckDuckGo</option></select></label>
+<label class="field">Прозрачность панелей <span id="opacityVal">68%</span><input id="opacity" type="range" min="20" max="95" value="68"></label>
+<label class="field">Снегопад<select id="snowEnabled"><option value="on">Включён</option><option value="off">Выключен</option></select></label>
+<label class="field">Количество снежинок <span id="countVal">90</span><input id="snowCount" type="range" min="0" max="220" value="90"></label>
+<label class="field">Скорость снега <span id="speedVal">1.0×</span><input id="snowSpeed" type="range" min="2" max="20" value="10"></label>
+<div class="row"><button id="exportBtn">Экспорт настроек</button><button id="importBtn">Импорт настроек</button><input id="importFile" type="file" accept="application/json" hidden></div>
+<p class="hint">Погода использует разрешение геолокации и публичный погодный сервис. Резервная копия включает ваши настройки, ярлыки, папки, а также сохранённые изображения обоев и иконок.</p><div class="dialog-actions"><button data-close="settingsDialog">Закрыть</button></div></dialog>
+<dialog id="wallDialog"><h2>Выбери обои</h2><div class="wallpapers">
+<div class="wall" data-wall="snow" style="background:linear-gradient(145deg,#d9eaf4,#6c8ba5 55%,#263d53)"><span>Снежный лес</span></div>
+<div class="wall" data-wall="ice" style="background:linear-gradient(145deg,#effaff,#a7d1e4 55%,#638ba9)"><span>Ледяное утро</span></div>
+<div class="wall" data-wall="night" style="background:linear-gradient(145deg,#182b49,#596b91 55%,#d1d8e6)"><span>Зимняя ночь</span></div>
+<div class="wall" data-wall="pink" style="background:linear-gradient(145deg,#f3e8ed,#c8dce8 55%,#829db5)"><span>Розовый иней</span></div>
+</div><p class="hint">Можно также выбрать своё изображение из галереи.</p><div class="dialog-actions"><button id="customWall">Мои обои</button><button data-close="wallDialog">Закрыть</button></div></dialog>
+<script>
+const $=id=>document.getElementById(id), KEY='winterHomeV3';
+const defaultData={sites:[{id:'a',name:'YouTube',url:'https://youtube.com',icon:'▶',folder:''},{id:'b',name:'Google',url:'https://google.com',icon:'G',folder:''},{id:'c',name:'Pinterest',url:'https://pinterest.com',icon:'P',folder:''},{id:'d',name:'Telegram',url:'https://web.telegram.org',icon:'✈',folder:''}],folders:[],position:'top',shortcutPosition:'bottom',engine:'google',opacity:68,snow:true,count:90,speed:1,wall:'snow',clockStyle:'digital',dateStyle:'full',timeFormat:'24',clockColor:'#24313c',clockSize:72,clockPosition:'top',clockTheme:'default',showClock:true,showDate:true};
+let data;try{data=JSON.parse(localStorage.getItem(KEY))}catch{}if(!data){let old=[];try{old=JSON.parse(localStorage.getItem('winterSites'))||[]}catch{};data={...defaultData,sites:old.length?old.map((s,i)=>({...s,id:String(i),folder:''})):defaultData.sites}}
+data={...defaultData,...data};let editingId=null,pendingIcon=null,dragId=null;
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function safeUrl(s){if(!/^https?:\/\//i.test(s))s='https://'+s;return new URL(s).href}
+function fillFolderSelect(){let sel=$('siteFolder');sel.innerHTML='<option value="">Без папки</option>';data.folders.forEach(f=>{let o=document.createElement('option');o.value=f.id;o.textContent=f.name;sel.append(o)})}
+function makeTile(s){let a=document.createElement('a');a.className='tile glass';a.href=s.url;a.draggable=true;a.dataset.id=s.id;a.addEventListener('dragstart',()=>{dragId=s.id;a.classList.add('dragging')});a.addEventListener('dragend',()=>a.classList.remove('dragging'));a.addEventListener('dragover',e=>e.preventDefault());a.addEventListener('drop',e=>{e.preventDefault();if(!dragId||dragId===s.id)return;let from=data.sites.findIndex(x=>x.id===dragId),to=data.sites.findIndex(x=>x.id===s.id);let [m]=data.sites.splice(from,1);data.sites.splice(to,0,m);save();render()});
+let sym=document.createElement('span');sym.className='symbol';if(s.iconData){let im=document.createElement('img');im.src=s.iconData;sym.append(im)}else sym.textContent=s.icon||'✦';let name=document.createElement('span');name.className='name';name.textContent=s.name;
+let edit=document.createElement('button');edit.className='mini';edit.textContent='⋯';edit.title='Изменить ярлык';edit.onclick=e=>{e.preventDefault();e.stopPropagation();openSite(s.id)};
+a.append(sym,name,edit);return a}
+function render(){let root=$('shortcuts');root.innerHTML='';data.folders.forEach(f=>{let box=document.createElement('div');box.className='folder glass';let head=document.createElement('div');head.className='folder-head';let title=document.createElement('span');title.className='folder-title';title.textContent='📁 '+f.name;let add=document.createElement('button');add.textContent='+ Сайт';add.onclick=()=>openSite(null,f.id);let del=document.createElement('button');del.textContent='×';del.title='Удалить папку';del.onclick=()=>{if(confirm('Удалить папку? Сайты останутся без папки.')){data.sites.forEach(s=>{if(s.folder===f.id)s.folder='' });data.folders=data.folders.filter(x=>x.id!==f.id);save();render()}};head.append(title,add,del);let items=document.createElement('div');items.className='folder-items';data.sites.filter(s=>s.folder===f.id).forEach(s=>items.append(makeTile(s)));box.append(head,items);root.append(box)});
+data.sites.filter(s=>!s.folder).forEach(s=>root.append(makeTile(s)));if(!data.sites.length)root.innerHTML='<div class="hint">Нажми «＋ Ярлык», чтобы добавить первый сайт.</div>';root.classList.remove('pos-top','pos-center','pos-bottom');root.classList.add('pos-'+data.shortcutPosition)}
+function openSite(id=null,folder=''){editingId=id;pendingIcon=null;let s=data.sites.find(x=>x.id===id);$('siteHeading').textContent=s?'Изменить сайт':'Добавить сайт';$('siteName').value=s?.name||'';$('siteUrl').value=s?.url||'';fillFolderSelect();$('siteFolder').value=s?.folder||folder;$('iconHint').textContent=s?.iconData?'Своя иконка выбрана':'Можно оставить стандартную букву';$('siteDialog').showModal()}
+$('addBtn').onclick=()=>openSite();$('folderBtn').onclick=()=>$('folderDialog').showModal();$('settingsBtn').onclick=()=>$('settingsDialog').showModal();$('wallBtn').onclick=()=>$('wallDialog').showModal();
+document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+$('saveSite').onclick=()=>{let name=$('siteName').value.trim(),url=$('siteUrl').value.trim();if(!name||!url){alert('Заполни название и адрес.');return}try{url=safeUrl(url)}catch{alert('Проверь адрес сайта.');return}let s=data.sites.find(x=>x.id===editingId);if(s){s.name=name;s.url=url;s.folder=$('siteFolder').value;if(pendingIcon)s.iconData=pendingIcon}else{data.sites.push({id:crypto.randomUUID?.()||String(Date.now()),name,url,icon:name[0].toUpperCase(),folder:$('siteFolder').value,iconData:pendingIcon})}save();render();$('siteDialog').close()};
+$('iconChoose').onclick=()=>$('iconFile').click();$('iconFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{pendingIcon=r.result;$('iconHint').textContent='Своя иконка выбрана'};r.readAsDataURL(f)};
+$('saveFolder').onclick=()=>{let n=$('folderName').value.trim();if(!n)return;data.folders.push({id:String(Date.now()),name:n});save();render();$('folderName').value='';$('folderDialog').close()};
+function setSearchPos(v){$('searchWrap').classList.remove('center','bottom','verybottom');if(v!=='top')$('searchWrap').classList.add(v)}
+function setShortPos(v){$('shortcuts').classList.remove('pos-top','pos-center','pos-bottom');$('shortcuts').classList.add('pos-'+v)}
+function applyClockSettings(){
+ const info=document.querySelector('.info');
+ info.className='info clock-'+(data.clockStyle||'digital')+' position-'+(data.clockPosition||'top')+' theme-'+(data.clockTheme||'default');
+ info.style.setProperty('--clock-color',data.clockColor||'#24313c');info.style.setProperty('--clock-size',(data.clockSize||72)+'px');
+ info.classList.toggle('clock-hidden',data.showClock===false);info.classList.toggle('date-hidden',data.showDate===false);
+ $('clockStyle').value=data.clockStyle||'digital';$('dateStyle').value=data.dateStyle||'full';$('timeFormat').value=data.timeFormat||'24';$('clockColor').value=data.clockColor||'#24313c';$('clockSize').value=data.clockSize||72;$('clockSizeVal').textContent=data.clockSize||72;$('clockPosition').value=data.clockPosition||'top';$('clockTheme').value=data.clockTheme||'default';$('showClock').checked=data.showClock!==false;$('showDate').checked=data.showDate!==false;
+}
+function updateClock(){let now=new Date(),format=data.timeFormat==='12'?{hour:'2-digit',minute:'2-digit',hour12:true}:{hour:'2-digit',minute:'2-digit',hour12:false};if(data.clockStyle==='analog')format.second=undefined;let time=now.toLocaleTimeString('ru-RU',format);if(data.clockStyle==='analog'){$('clock').innerHTML='<span>'+time+'</span>'}else $('clock').textContent=time;
+ let d=data.dateStyle||'full';let date='';if(d==='short')date=now.toLocaleDateString('ru-RU');else if(d==='english')date=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'});else if(d==='calendar')date=now.toLocaleDateString('ru-RU',{day:'numeric',month:'long'})+' · '+now.toLocaleDateString('ru-RU',{weekday:'long',year:'numeric'});else date=now.toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long',year:'numeric'});$('date').textContent=date;
+}
+['clockStyle','dateStyle','timeFormat','clockColor','clockPosition','clockTheme','showClock','showDate'].forEach(id=>$(id).addEventListener('change',()=>{let map={clockStyle:'clockStyle',dateStyle:'dateStyle',timeFormat:'timeFormat',clockColor:'clockColor',clockPosition:'clockPosition',clockTheme:'clockTheme',showClock:'showClock',showDate:'showDate'};let key=map[id];data[key]=['showClock','showDate'].includes(id)?$(id).checked:$(id).value;applyClockSettings();updateClock();save()}));
+$('clockSize').oninput=e=>{data.clockSize=+e.target.value;$('clockSizeVal').textContent=data.clockSize;applyClockSettings();save()};
+function apply(){document.documentElement.style.setProperty('--glass',data.opacity/100);$('opacity').value=data.opacity;$('opacityVal').textContent=data.opacity+'%';$('searchPosition').value=data.position;setSearchPos(data.position);$('shortcutPosition').value=data.shortcutPosition;setShortPos(data.shortcutPosition);$('engine').value=data.engine;$('searchWrap').action=({google:'https://www.google.com/search',yandex:'https://yandex.com/search/',bing:'https://www.bing.com/search',duck:'https://duckduckgo.com/'})[data.engine]||'https://www.google.com/search';applyClockSettings();$('snowEnabled').value=data.snow?'on':'off';$('snowCount').value=data.count;$('countVal').textContent=data.count;$('snowSpeed').value=data.speed*10;$('speedVal').textContent=data.speed.toFixed(1)+'×';document.body.style.backgroundImage=data.wall==='custom'&&data.customWall?`url("${data.customWall}")`:wallCSS[data.wall]||wallCSS.snow}
+const wallCSS={snow:'linear-gradient(145deg,#d9eaf4,#6c8ba5 55%,#263d53)',ice:'linear-gradient(145deg,#effaff,#a7d1e4 55%,#638ba9)',night:'linear-gradient(145deg,#182b49,#596b91 55%,#d1d8e6)',pink:'linear-gradient(145deg,#f3e8ed,#c8dce8 55%,#829db5)'};
+$('searchPosition').onchange=e=>{data.position=e.target.value;setSearchPos(data.position);save()};$('shortcutPosition').onchange=e=>{data.shortcutPosition=e.target.value;setShortPos(data.shortcutPosition);save()};
+$('engine').onchange=e=>{data.engine=e.target.value;let urls={google:'https://www.google.com/search',yandex:'https://yandex.com/search/',bing:'https://www.bing.com/search',duck:'https://duckduckgo.com/'};$('searchWrap').action=urls[data.engine];save()};
+$('opacity').oninput=e=>{data.opacity=+e.target.value;document.documentElement.style.setProperty('--glass',data.opacity/100);$('opacityVal').textContent=data.opacity+'%';save()};
+$('snowEnabled').onchange=e=>{data.snow=e.target.value==='on';save()};$('snowCount').oninput=e=>{data.count=+e.target.value;$('countVal').textContent=data.count;resetFlakes();save()};$('snowSpeed').oninput=e=>{data.speed=+e.target.value/10;$('speedVal').textContent=data.speed.toFixed(1)+'×';save()};
+document.querySelectorAll('.wall').forEach(w=>w.onclick=()=>{data.wall=w.dataset.wall;data.customWall='';apply();save();$('wallDialog').close()});
+$('customWall').onclick=()=>$('wallFile').click();$('wallFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{data.wall='custom';data.customWall=r.result;apply();try{save()}catch{alert('Изображение слишком большое. Выбери файл поменьше.')}};r.readAsDataURL(f);$('wallDialog').close()};
+$('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='winter-home-backup.json';a.click();URL.revokeObjectURL(a.href)};
+$('importBtn').onclick=()=>$('importFile').click();$('importFile').onchange=e=>{let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{let x=JSON.parse(r.result);if(!Array.isArray(x.sites)||!Array.isArray(x.folders))throw Error();data={...defaultData,...x};save();apply();render();alert('Резервная копия восстановлена.')}catch{alert('Не удалось прочитать эту резервную копию.')}};r.readAsText(f)};
+updateClock();setInterval(updateClock,1000);
+async function getWeather(){if(!navigator.geolocation){$('weather').textContent='Геолокация недоступна';return}$('weather').textContent='Определяем погоду…';navigator.geolocation.getCurrentPosition(async p=>{try{let {latitude,longitude}=p.coords;let res=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,weather_code&timezone=auto`);let j=await res.json(),c=j.current,desc=({0:'Ясно',1:'Преимущественно ясно',2:'Переменная облачность',3:'Пасмурно',45:'Туман',48:'Изморозь',51:'Морось',61:'Дождь',71:'Снег',80:'Ливень',95:'Гроза'})[c.weather_code]||'Погодные условия';$('weather').textContent=`${desc} · ${Math.round(c.temperature_2m)}°C`}catch{$('weather').textContent='Не удалось загрузить погоду'}},()=>{$('weather').innerHTML='Разреши геолокацию для погоды<br><button id="weatherRetry">Повторить</button>'; $('weatherRetry').onclick=getWeather})}
+$('weatherBtn').onclick=getWeather;
+let canvas=$('snow'),ctx,flakes=[];function resetFlakes(){if(!ctx)return;flakes=Array.from({length:data.count},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2.2+.7,s:(Math.random()*.8+.3)*data.speed,w:Math.random()*.8-.4,a:Math.random()*.55+.25}))}
+function resize(){canvas.width=innerWidth*devicePixelRatio;canvas.height=innerHeight*devicePixelRatio;ctx=canvas.getContext('2d');ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);resetFlakes()}
+function animate(){ctx.clearRect(0,0,innerWidth,innerHeight);if(data.snow)for(let f of flakes){ctx.beginPath();ctx.fillStyle=`rgba(255,255,255,${f.a})`;ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.w;if(f.y>innerHeight+5){f.y=-5;f.x=Math.random()*innerWidth}if(f.x>innerWidth+5)f.x=-5;if(f.x< -5)f.x=innerWidth+5}requestAnimationFrame(animate)}
+resize();addEventListener('resize',resize);animate();apply();render();
+</script></body></html>
